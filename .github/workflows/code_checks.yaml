@@ -45,7 +45,7 @@ jobs:
             dependencies: highest
             symfony: '*'
 
-          # Test each supported Symfony version with lowest supported PHP version
+          # Test a maintained release of each Symfony major on its minimum PHP version
 
           - php: '8.0'
             dependencies: highest
@@ -57,11 +57,11 @@ jobs:
 
           - php: '8.2'
             dependencies: highest
-            symfony: '7.3.*'
-            
+            symfony: '7.4.*'
+
           - php: '8.4'
             dependencies: highest
-            symfony: '8.0.*'
+            symfony: '8.2.*'
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -70,11 +70,6 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-
-      # until its released
-      - name: Use dev stability for Symfony 8
-        if: matrix.symfony == '8.0.*'
-        run: composer config minimum-stability dev
 
       - name: Require Symfony version
         if: matrix.symfony != '*'
