@@ -12,6 +12,9 @@ function testGenerate() {
     });
 
     assertEquals('/homepage', router.generate('literal'));
+    assertEquals('/homepage', router.generate('literal', {tags: []}));
+    assertEquals('/homepage', router.generate('literal', {filters: {}}));
+    assertEquals('/homepage?page=2', router.generate('literal', {tags: [], page: 2}));
 }
 
 function testGenerateWithParams() {
