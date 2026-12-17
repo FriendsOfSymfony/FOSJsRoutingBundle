@@ -302,7 +302,9 @@ export class Router {
         }
       }
 
-      url = url + '?' + queryParams.join('&');
+      if (queryParams.length > 0) {
+        url = url + '?' + queryParams.join('&');
+      }
     }
 
     return url;

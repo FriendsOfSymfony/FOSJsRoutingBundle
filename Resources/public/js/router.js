@@ -235,7 +235,9 @@ var Router = /** @class */ (function () {
                     this.buildQueryParams(prefix, unusedParams[prefix], add);
                 }
             }
-            url = url + '?' + queryParams_1.join('&');
+            if (queryParams_1.length > 0) {
+                url = url + '?' + queryParams_1.join('&');
+            }
         }
         return url;
     };
