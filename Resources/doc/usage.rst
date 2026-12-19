@@ -101,7 +101,7 @@ Assuming some route definitions:
     // src/AppBundle/Controller/DefaultController.php
 
     #[Route(path: '/foo/{id}/bar', name: 'my_route_to_expose', options: ['expose' => true])]
-    public function indexAction($foo) {
+    public function indexAction($id) {
         // ...
     }
 
@@ -136,7 +136,7 @@ Assuming some route definitions:
     /**
      * @Route("/foo/{id}/bar", options={"expose"=true}, name="my_route_to_expose")
      */
-    public function indexAction($foo) {
+    public function indexAction($id) {
         // ...
     }
 
@@ -168,15 +168,15 @@ You can use the ``generate()`` method that way:
     // will call /foo/10/bar?foo=bar
 
     Routing.generate('my_route_to_expose_with_defaults');
-    // will result in /blog/1
+    // will result in /blog
 
-    Routing.generate('my_route_to_expose_with_defaults', { id: 2 });
+    Routing.generate('my_route_to_expose_with_defaults', { page: 2 });
     // will result in /blog/2
 
     Routing.generate('my_route_to_expose_with_defaults', { foo: "bar" });
-    // will result in /blog/1?foo=bar
+    // will result in /blog?foo=bar
 
-    Routing.generate('my_route_to_expose_with_defaults', { id: 2, foo: "bar" });
+    Routing.generate('my_route_to_expose_with_defaults', { page: 2, foo: "bar" });
     // will result in /blog/2?foo=bar
 
 Moreover, you can configure a list of routes to expose in ``app/config/config.yml``:
